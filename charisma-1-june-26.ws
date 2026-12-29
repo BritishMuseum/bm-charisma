@@ -51,7 +51,7 @@
         </Row>
       </Subcolumn>
     </Column>
-    <Column x="10" y="736" open="true" selected="false" sform="false" next="5" name="I" caption="save output images as 16-bits?">
+    <Column x="10" y="736" open="true" selected="false" sform="false" next="6" name="I" caption="output depth and colour profile">
       <Subcolumn vislevel="3">
         <Row popup="false" name="I3">
           <Rhs vislevel="1" flags="4">
@@ -75,6 +75,25 @@
         <Row popup="false" name="depth">
           <Rhs vislevel="1" flags="4">
             <iText formula="if I2.value then 16 else 8"/>
+          </Rhs>
+        </Row>
+        <Row popup="false" name="I4">
+          <Rhs vislevel="2" flags="5">
+            <iText formula="Option &quot;Output colour profile&quot; [&quot;sRGB&quot;, &quot;Display P3&quot;, &quot;Custom RGB ICC file&quot;] 0"/>
+            <Option caption="Output colour profile" labelsn="3" labels0="sRGB" labels1="Display P3" labels2="Custom RGB ICC file" value="0"/>
+            <Subcolumn vislevel="0"/>
+          </Rhs>
+        </Row>
+        <Row popup="false" name="I5">
+          <Rhs vislevel="2" flags="5">
+            <iText formula="String &quot;Custom RGB ICC file&quot; &quot;&quot;"/>
+            <String caption="Custom RGB ICC file" value=""/>
+            <Subcolumn vislevel="0"/>
+          </Rhs>
+        </Row>
+        <Row popup="false" name="outputProfile">
+          <Rhs vislevel="1" flags="4">
+            <iText formula="if I4.value == 0 then $sRGB else if I4.value == 1 then &quot;p3&quot; else if I5.value == &quot;&quot; then error &quot;Enter the path to an RGB ICC profile&quot; else I5.value"/>
           </Rhs>
         </Row>
       </Subcolumn>
@@ -395,7 +414,7 @@
       </Subcolumn>
     </Column>
   </Workspace>
-  <Workspace window_x="4" window_y="23" window_width="1156" window_height="849" view="WORKSPACE_MODE_REGULAR" scale="1" offset="0" locked="false" local_defs="// private definitions for this workspace&#10;&#10;apply = Tasks_capture_item.Apply_calib_item.action;&#10;&#10;export x = icc_export [$depth =&gt; input.depth, $output_profile =&gt; $sRGB] x; &#10;&#10;apply_xyz c x = colourspace [] $xyz (apply c x);&#10;&#10;Apply_calib c p = class &#10;&#9;input.Pair label targets object {&#10;&#9;_vislevel = 2;&#10;&#10;&#9;label = p.label;&#10;&#9;targets_label = p.targets_label ++ &quot;, colour-calibrated&quot;;&#10;&#9;targets = apply_xyz c p.targets;&#10;&#9;object_label = p.object_label ++ &quot;, colour-calibrated&quot;;&#10;&#9;object = apply_xyz c p.object;&#10;}&#10;&#10;&#9;" name="viscalib" filename="$HOME/GIT/bm-workspaces/images/DHA41.ws" major="9" minor="1">
+  <Workspace window_x="4" window_y="23" window_width="1156" window_height="849" view="WORKSPACE_MODE_REGULAR" scale="1" offset="0" locked="false" local_defs="// private definitions for this workspace&#10;&#10;apply = Tasks_capture_item.Apply_calib_item.action;&#10;&#10;export x = icc_export [$depth =&gt; input.depth, $output_profile =&gt; input.outputProfile] x; &#10;&#10;apply_xyz c x = colourspace [] $xyz (apply c x);&#10;&#10;Apply_calib c p = class &#10;&#9;input.Pair label targets object {&#10;&#9;_vislevel = 2;&#10;&#10;&#9;label = p.label;&#10;&#9;targets_label = p.targets_label ++ &quot;, colour-calibrated&quot;;&#10;&#9;targets = apply_xyz c p.targets;&#10;&#9;object_label = p.object_label ++ &quot;, colour-calibrated&quot;;&#10;&#9;object = apply_xyz c p.object;&#10;}&#10;&#10;&#9;" name="viscalib" filename="$HOME/GIT/bm-workspaces/images/DHA41.ws" major="9" minor="1">
     <Column x="10" y="5" open="true" selected="true" sform="false" next="22" name="D" caption="generate calibration matrix">
       <Subcolumn vislevel="3">
         <Row popup="false" name="D1">
@@ -1833,7 +1852,7 @@
       </Subcolumn>
     </Column>
   </Workspace>
-  <Workspace window_x="4" window_y="23" window_width="1156" window_height="849" view="WORKSPACE_MODE_REGULAR" scale="1" offset="0" locked="false" local_defs="// private definitions for this workspace&#10;&#10;export x&#10;&#9;= oo_unary_function export_op x, is_class x&#10;&#9;= icc_export [$depth =&gt; input.depth, $output_profile =&gt; $sRGB] (lab x), is_image x&#10;&#9;= error (_ &quot;bad arguments to &quot; ++ &quot;export&quot;)&#10;{&#10;&#9;export_op = Operator $export export Operator_type.COMPOUND false;&#10;&#10;&#9;lab x = colourspace [] $lab (get_image x);&#10;}&#10;&#10;" name="results" filename="$HOME/GIT/bm-workspaces/images/DHA41.ws" major="9" minor="1">
+  <Workspace window_x="4" window_y="23" window_width="1156" window_height="849" view="WORKSPACE_MODE_REGULAR" scale="1" offset="0" locked="false" local_defs="// private definitions for this workspace&#10;&#10;export x&#10;&#9;= oo_unary_function export_op x, is_class x&#10;&#9;= icc_export [$depth =&gt; input.depth, $output_profile =&gt; input.outputProfile] (lab x), is_image x&#10;&#9;= error (_ &quot;bad arguments to &quot; ++ &quot;export&quot;)&#10;{&#10;&#9;export_op = Operator $export export Operator_type.COMPOUND false;&#10;&#10;&#9;lab x = colourspace [] $lab (get_image x);&#10;}&#10;&#10;" name="results" filename="$HOME/GIT/bm-workspaces/images/DHA41.ws" major="9" minor="1">
     <Column x="10" y="5" open="true" selected="false" sform="false" next="8" name="A" caption="Macbeth image">
       <Subcolumn vislevel="3">
         <Row popup="false" name="A3">
