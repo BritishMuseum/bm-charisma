@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <root xmlns="http://www.vips.ecs.soton.ac.uk/nip/9.1.3">
-  <Workspace window_x="4" window_y="23" window_width="1156" window_height="849" view="WORKSPACE_MODE_REGULAR" scale="1" offset="0" locked="false" local_defs="is_Pair = is_instanceof &quot;Pair&quot;;&#10;&#10;Pair l a b = class&#10;&#9;_Object {&#10;&#9;_vislevel = 2;&#10;&#10;&#9;label = l;&#10;&#9;targets = a;&#10;&#9;object = b;&#10;&#9;&#10;&#9;oo_binary_table op x = [&#10;&#9;&#9;[this.Pair label (op.fn targets x.targets) (op.fn object x.object),&#10;&#9;&#9;&#9;is_Pair x],&#10;&#9;&#9;[this.Pair label (op.fn a x) (op.fn b x),&#10;&#9;&#9;&#9;true]&#10;&#9;];&#10;&#9;oo_unary_table op = [&#10;&#9;&#9;[this.Pair label (op.fn a) (op.fn b),&#10;&#9;&#9;&#9;true]&#10;&#9;];&#10;}&#10;&#10;Pair_new l x y = Pair l (to_image x.value) (to_image y.value);&#10;&#10;Pair_flatfield _i label = class {&#10;&#9;_vislevel = 3;&#10;&#10;&#9;image &#10;&#9;&#9;= Image (image_new [$bands =&gt; 3, $interpretation =&gt; &quot;sRGB&quot;] 100 100), NULL == _i&#10;&#9;&#9;= _i;&#10;&#10;&#9;use_flatfield = Toggle (&quot;Flatfield &quot; ++ label ++ &quot; image&quot;) false;&#10;&#9;flatfield = Image (image_new [$bands =&gt; 3, $interpretation =&gt; &quot;sRGB&quot;, $pixel =&gt; 200] image.width image.height);&#10;}&#10;&#10;Pair_load label = class {&#10;&#9;_vislevel = 2;&#10;&#9;targets = Pair_flatfield NULL (label ++ &quot; with calibration targets&quot;);&#10;&#9;object = Pair_flatfield (targets.image) (label ++ &quot; of object&quot;);&#10;}&#10;" name="input" filename="$HOME/GIT/bm-workspaces/images/DHA41.ws" major="9" minor="1">
+  <Workspace window_x="4" window_y="23" window_width="1156" window_height="849" view="WORKSPACE_MODE_REGULAR" scale="1" offset="0" locked="false" local_defs="is_Pair = is_instanceof &quot;Pair&quot;;&#10;&#10;Pair l a b = class&#10;&#9;_Object {&#10;&#9;_vislevel = 2;&#10;&#10;&#9;label = l;&#10;&#9;targets = a;&#10;&#9;object = b;&#10;&#9;&#10;&#9;oo_binary_table op x = [&#10;&#9;&#9;[this.Pair label (op.fn targets x.targets) (op.fn object x.object),&#10;&#9;&#9;&#9;is_Pair x],&#10;&#9;&#9;[this.Pair label (op.fn a x) (op.fn b x),&#10;&#9;&#9;&#9;true]&#10;&#9;];&#10;&#9;oo_unary_table op = [&#10;&#9;&#9;[this.Pair label (op.fn a) (op.fn b),&#10;&#9;&#9;&#9;true]&#10;&#9;];&#10;}&#10;&#10;Pair_new l x y = Pair l (to_image x.value) (to_image y.value);&#10;&#10;Pair_flatfield _i label = class {&#10;&#9;_vislevel = 3;&#10;&#10;&#9;image &#10;&#9;&#9;= Image (image_new [$bands =&gt; 3, $interpretation =&gt; &quot;sRGB&quot;] 100 100), NULL == _i&#10;&#9;&#9;= _i;&#10;&#10;&#9;use_flatfield = Toggle (&quot;Flatfield &quot; ++ label ++ &quot; image&quot;) false;&#10;&#9;flatfield = Image (image_new [$bands =&gt; 3, $interpretation =&gt; &quot;sRGB&quot;, $pixel =&gt; 200] image.width image.height);&#10;}&#10;&#10;Pair_load label = class {&#10;&#9;_vislevel = 2;&#10;&#9;targets = Pair_flatfield NULL (label ++ &quot; with calibration targets&quot;);&#10;&#9;object = Pair_flatfield (targets.image) (label ++ &quot; of object&quot;);&#10;}&#10;&#10;Output_space = class Enum {&#10;&#9;sRGB = 0;&#10;&#9;P3 = 1;&#10;&#9;CUSTOM = 2;&#10;&#10;&#9;_description = [&#10;&#9;&#9;[sRGB, _ &quot;sRGB&quot;],&#10;&#9;&#9;[P3, _ &quot;Display P3&quot;],&#10;&#9;&#9;[CUSTOM, _ &quot;Custom&quot;]&#10;&#9;];&#10;&#9;_caption = _ &quot;Output colour profile&quot;;&#10;}&#10;&#10;export x&#10;&#9;= oo_unary_function export_op x, is_class x&#10;&#9;= icc_export [$depth =&gt; depth, $output_profile =&gt; outputProfile] (lab x), is_image x&#10;&#9;= error (_ &quot;bad arguments to &quot; ++ &quot;export&quot;)&#10;{&#10;&#9;export_op = Operator $export export Operator_type.COMPOUND false;&#10;&#10;&#9;lab x = colourspace [] $lab (get_image x);&#10;}&#10;" name="input" filename="$HOME/GIT/bm-workspaces/images/DHA41.ws" major="9" minor="1">
     <Column x="738" y="5" open="true" selected="false" sform="false" next="3" name="E" caption="IR reflectance">
       <Subcolumn vislevel="3">
         <Row popup="false" name="E2">
@@ -79,21 +79,21 @@
         </Row>
         <Row popup="false" name="I4">
           <Rhs vislevel="2" flags="5">
-            <iText formula="Option &quot;Output colour profile&quot; [&quot;sRGB&quot;, &quot;Display P3&quot;, &quot;Custom RGB ICC file&quot;] 0"/>
-            <Option caption="Output colour profile" labelsn="3" labels0="sRGB" labels1="Display P3" labels2="Custom RGB ICC file" value="0"/>
+            <iText formula="Output_space.picker $sRGB"/>
+            <Option caption="Output colour profile" labelsn="3" labels0="sRGB" labels1="Display P3" labels2="Custom" value="0"/>
             <Subcolumn vislevel="0"/>
           </Rhs>
         </Row>
         <Row popup="false" name="I5">
           <Rhs vislevel="2" flags="5">
-            <iText formula="String &quot;Custom RGB ICC file&quot; &quot;&quot;"/>
-            <String caption="Custom RGB ICC file" value=""/>
+            <iText formula="Pathname &quot;Custom ICC profile&quot; &quot;$VIPSHOME/share/nip4/data/sRGB.icm&quot;"/>
+            <Pathname/>
             <Subcolumn vislevel="0"/>
           </Rhs>
         </Row>
         <Row popup="false" name="outputProfile">
           <Rhs vislevel="1" flags="4">
-            <iText formula="if I4.value == 0 then $sRGB else if I4.value == 1 then &quot;p3&quot; else if I5.value == &quot;&quot; then error &quot;Enter the path to an RGB ICC profile&quot; else I5.value"/>
+            <iText formula="if I4.key != $CUSTOM then I4.key else if I5.value == &quot;&quot; then error &quot;Enter the path to an RGB ICC profile&quot; else if I5.value == &quot;$VIPSHOME/share/nip4/data/sRGB.icm&quot; then expand I5.value else I5.value"/>
           </Rhs>
         </Row>
       </Subcolumn>
@@ -414,7 +414,7 @@
       </Subcolumn>
     </Column>
   </Workspace>
-  <Workspace window_x="4" window_y="23" window_width="1156" window_height="849" view="WORKSPACE_MODE_REGULAR" scale="1" offset="0" locked="false" local_defs="// private definitions for this workspace&#10;&#10;apply = Tasks_capture_item.Apply_calib_item.action;&#10;&#10;export x = icc_export [$depth =&gt; input.depth, $output_profile =&gt; input.outputProfile] x; &#10;&#10;apply_xyz c x = colourspace [] $xyz (apply c x);&#10;&#10;Apply_calib c p = class &#10;&#9;input.Pair label targets object {&#10;&#9;_vislevel = 2;&#10;&#10;&#9;label = p.label;&#10;&#9;targets_label = p.targets_label ++ &quot;, colour-calibrated&quot;;&#10;&#9;targets = apply_xyz c p.targets;&#10;&#9;object_label = p.object_label ++ &quot;, colour-calibrated&quot;;&#10;&#9;object = apply_xyz c p.object;&#10;}&#10;&#10;&#9;" name="viscalib" filename="$HOME/GIT/bm-workspaces/images/DHA41.ws" major="9" minor="1">
+  <Workspace window_x="4" window_y="23" window_width="1156" window_height="849" view="WORKSPACE_MODE_REGULAR" scale="1" offset="0" locked="false" local_defs="// private definitions for this workspace&#10;&#10;apply = Tasks_capture_item.Apply_calib_item.action;&#10;&#10;apply_xyz c x = colourspace [] $xyz (apply c x);&#10;&#10;Apply_calib c p = class &#10;&#9;input.Pair label targets object {&#10;&#9;_vislevel = 2;&#10;&#10;&#9;label = p.label;&#10;&#9;targets_label = p.targets_label ++ &quot;, colour-calibrated&quot;;&#10;&#9;targets = apply_xyz c p.targets;&#10;&#9;object_label = p.object_label ++ &quot;, colour-calibrated&quot;;&#10;&#9;object = apply_xyz c p.object;&#10;}&#10;&#10;&#9;" name="viscalib" filename="$HOME/GIT/bm-workspaces/images/DHA41.ws" major="9" minor="1">
     <Column x="10" y="5" open="true" selected="true" sform="false" next="22" name="D" caption="generate calibration matrix">
       <Subcolumn vislevel="3">
         <Row popup="false" name="D1">
@@ -1852,13 +1852,13 @@
       </Subcolumn>
     </Column>
   </Workspace>
-  <Workspace window_x="4" window_y="23" window_width="1156" window_height="849" view="WORKSPACE_MODE_REGULAR" scale="1" offset="0" locked="false" local_defs="// private definitions for this workspace&#10;&#10;export x&#10;&#9;= oo_unary_function export_op x, is_class x&#10;&#9;= icc_export [$depth =&gt; input.depth, $output_profile =&gt; input.outputProfile] (lab x), is_image x&#10;&#9;= error (_ &quot;bad arguments to &quot; ++ &quot;export&quot;)&#10;{&#10;&#9;export_op = Operator $export export Operator_type.COMPOUND false;&#10;&#10;&#9;lab x = colourspace [] $lab (get_image x);&#10;}&#10;&#10;" name="results" filename="$HOME/GIT/bm-workspaces/images/DHA41.ws" major="9" minor="1">
+  <Workspace window_x="4" window_y="23" window_width="1156" window_height="849" view="WORKSPACE_MODE_REGULAR" scale="1" offset="0" locked="false" local_defs="// private definitions for this workspace&#10;" name="results" filename="$HOME/GIT/bm-workspaces/images/DHA41.ws" major="9" minor="1">
     <Column x="10" y="5" open="true" selected="false" sform="false" next="8" name="A" caption="Macbeth image">
       <Subcolumn vislevel="3">
         <Row popup="false" name="A3">
           <Rhs vislevel="2" flags="6">
             <Subcolumn vislevel="0"/>
-            <iText formula="export (viscalib.H11)"/>
+            <iText formula="input.export (viscalib.H11)"/>
           </Rhs>
         </Row>
         <Row popup="false" name="A6">
@@ -1897,13 +1897,13 @@
         <Row popup="false" name="B6">
           <Rhs vislevel="2" flags="6">
             <Subcolumn vislevel="0"/>
-            <iText formula="export (specden.O34)"/>
+            <iText formula="input.export (specden.O34)"/>
           </Rhs>
         </Row>
         <Row popup="false" name="B7">
           <Rhs vislevel="2" flags="6">
             <Subcolumn vislevel="0"/>
-            <iText formula="export (specden.A16)"/>
+            <iText formula="input.export (specden.A16)"/>
           </Rhs>
         </Row>
       </Subcolumn>
@@ -1913,13 +1913,13 @@
         <Row popup="false" name="C12">
           <Rhs vislevel="2" flags="6">
             <Subcolumn vislevel="0"/>
-            <iText formula="export (uvlstray.C32)"/>
+            <iText formula="input.export (uvlstray.C32)"/>
           </Rhs>
         </Row>
         <Row popup="false" name="C2">
           <Rhs vislevel="2" flags="6">
             <Subcolumn vislevel="0"/>
-            <iText formula="export (uvlstray.A5)"/>
+            <iText formula="input.export (uvlstray.A5)"/>
           </Rhs>
         </Row>
         <Row popup="false" name="C9">
@@ -1930,25 +1930,25 @@
         <Row popup="false" name="C11">
           <Rhs vislevel="2" flags="6">
             <Subcolumn vislevel="0"/>
-            <iText formula="export (uvlstray.Q3)"/>
+            <iText formula="input.export (uvlstray.Q3)"/>
           </Rhs>
         </Row>
         <Row popup="false" name="C4">
           <Rhs vislevel="2" flags="6">
             <Subcolumn vislevel="0"/>
-            <iText formula="export (uvlkm.A1)"/>
+            <iText formula="input.export (uvlkm.A1)"/>
           </Rhs>
         </Row>
         <Row popup="false" name="C6">
           <Rhs vislevel="2" flags="6">
             <Subcolumn vislevel="0"/>
-            <iText formula="export (vilstray.Q47)"/>
+            <iText formula="input.export (vilstray.Q47)"/>
           </Rhs>
         </Row>
         <Row popup="false" name="C8">
           <Rhs vislevel="2" flags="6">
             <Subcolumn vislevel="0"/>
-            <iText formula="export (vilkm.I1)"/>
+            <iText formula="input.export (vilkm.I1)"/>
           </Rhs>
         </Row>
       </Subcolumn>
